@@ -1,5 +1,18 @@
 {
-  "updated_at": null,
+  "updated_at": "2026-12-21T05:45:39+00:00",
   "posts": [],
-  "sources": []
+  "sources": [
+    {
+      "name": "자유게시판",
+      "url": "https://www.gbmg.go.kr/portal/bbs/list.do?mId=0304010000&ptIdx=23"
+    },
+    {
+      "name": "시민홍보게시판",
+      "url": "https://www.gbmg.go.kr/portal/bbs/list.do?mId=0304020000&ptIdx=24"
+    },
+    {
+      "name": "유관기관소식",
+      "url": "https://www.gbmg.go.kr/portal/bbs/list.do?mId=0301050000&ptIdx=70"
+    }
+  ]
 }

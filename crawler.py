@@ -13,7 +13,7 @@ BOARDS = [
 HEADERS={"User-Agent":"MungyeongBoardMonitor/1.0 (public-board monitoring; contact repository owner)"}
 SESSION=requests.Session(); SESSION.headers.update(HEADERS)
 MAX_PAGES=2
-MAX_POSTS_PER_BOARD=60
+MAX_POSTS_PER_BOARD=20
 
 RULES = [
  ("도박·카지노", r"카지노|바카라|파워볼|토토사이트|스포츠토토|슬롯머신|바카라사이트|카지노사이트", 55),

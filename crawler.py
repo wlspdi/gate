@@ -22,10 +22,10 @@ RULES = [
  ("투자·수익 보장", r"원금.?보장|고수익.?보장|수익률.?보장|매일.?수익|수익.?확정|리딩방|급등주", 30),
  ("과장·상업 광고", r"무료.?상담|선착순.?마감|100% 환불|최저가|특별.?혜택|자격증.?취득|수강생.?모집|온라인.?교육", 18),
  ("피싱·외부 유도", r"카카오톡.?문의|텔레그램|오픈채팅|bit\.ly|tinyurl|단축.?url|http[s]?://", 12),
- ("반복 문자·링크", r"(.)\\1{5,}|https?://[^\\s]+", 8),
+ ("반복 문자·링크", r"(.)\1{5,}|https?://[^\s]+", 8),
 ]
 def clean(s):
-    return re.sub(r"\\s+"," ",s or "").strip()
+    return re.sub(r"\s+"," ",s or "").strip()
 
 def score_post(title, content, board):
     text=(title+" "+content).lower()
@@ -73,7 +73,7 @@ def collect_board(board):
             main=soup.select_one(".board_view") or soup.select_one(".view_cont") or soup.select_one(".bbs_view") or soup.select_one("#contents") or soup.body
             content=clean(main.get_text(" ",strip=True)) if main else ""
             content=content[:5000]
-            date_match=re.search(r"(20\\d{2}[-.]\\d{1,2}[-.]\\d{1,2})",content)
+            date_match=re.search(r"(20\d{2}[-.]\d{1,2}[-.]\d{1,2})",content)
             date=date_match.group(1).replace(".","-") if date_match else ""
             score,reasons=score_post(title,content,board["name"])
             posts.append({"board":board["name"],"title":title,"content":content[:700],"date":date,"url":detail,"score":score,"reasons":reasons,"source":"문경시청"})
